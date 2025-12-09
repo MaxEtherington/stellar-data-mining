@@ -2,7 +2,7 @@ channels:
   - conda-forge
   - nodefaults
 dependencies:
-  - python=3
+  - python=3.12
   - cartopy
   - dask
   - dask-ml
@@ -10,7 +10,8 @@ dependencies:
   - ipykernel
   - joblib
   - jupyter
-  - matplotlib
+  - matplotlib<3.9
+  - mpltern
   - moviepy
   - netcdf4
   - numpy
