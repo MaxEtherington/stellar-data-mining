@@ -77,7 +77,7 @@ def _erodep_timestep(time, dir=_DEFAULT_DIR, dt=1.0):
     if time == 0.0:
         lats, lons = extract_lat_lon(dir=dir)
         shape = (lats.size, lons.size)
-        return np.zeros(shape, dtype=np.float_)
+        return np.zeros(shape, dtype=np.float64)
 
     filenames = _get_erodep_filenames(dir=dir)
     erodep_times = {time_from_filename(_) for _ in filenames}
@@ -256,6 +256,10 @@ def calculate_erodep(
     verbose: bool = False,
 ):
     data = load_data(data, verbose=verbose)
+
+    # Drop column if it already exists (allows re-running)
+    if column_name in data.columns:
+        data = data.drop(columns=[column_name])
 
     erodep_col = pd.Series(
         np.full(data.shape[0], np.nan),
